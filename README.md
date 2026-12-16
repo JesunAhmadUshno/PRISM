@@ -26,7 +26,7 @@ Live dashboard: https://jesunahmadushno.github.io/PRISM/lab/ (the segment-revers
 
 | Item | Value |
 | :--- | :--- |
-| Stars | 4, the most on this account |
+| Stars | 96, the most on this account (2026-12-16) |
 | Test files | 9, across the security, accessibility, and store suites |
 | CI workflows | 3 (ci, deploy, stats) |
 | Files in repo | 120 |
