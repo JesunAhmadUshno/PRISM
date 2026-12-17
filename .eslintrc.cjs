@@ -144,6 +144,18 @@ module.exports = {
     '@typescript-eslint/prefer-optional-chain': 'warn',
     '@typescript-eslint/consistent-indexed-object-style': 'warn',
     'no-case-declarations': 'warn',
+
+    // -- (5) New in @typescript-eslint v8 recommended-type-checked. -----
+    // Added 2026-12-16 with the v7 to v8 bump that cleared the dependency
+    // audit. Both rules fire on reviewed, intentional code:
+    //   - no-base-to-string: sanitizer.ts String()s DOMPurify output,
+    //     which is TrustedHTML or string at runtime, never a plain object.
+    //   - prefer-promise-reject-errors: prismStore.ts rejects with the
+    //     worker error payload, and callers read its fields.
+    // Demoted to `warn` so the sites stay visible; promote to `error`
+    // when those boundaries are typed.
+    '@typescript-eslint/no-base-to-string': 'warn',
+    '@typescript-eslint/prefer-promise-reject-errors': 'warn',
   },
 
   overrides: [

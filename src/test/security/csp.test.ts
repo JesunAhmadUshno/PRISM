@@ -22,9 +22,10 @@ import { resolve } from 'node:path';
 
 function readCsp(): Record<string, string[]> {
   const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
-  const match = html.match(
-    /<meta\s+http-equiv=["']Content-Security-Policy["']\s+content=["']([\s\S]*?)["']\s*>/i
-  );
+  const match =
+    /<meta\s+http-equiv=["']Content-Security-Policy["']\s+content=["']([\s\S]*?)["']\s*>/i.exec(
+      html
+    );
   const body = match?.[1];
   if (!body) throw new Error('No CSP meta tag found in index.html');
 

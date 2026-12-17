@@ -47,7 +47,7 @@ describe('sanitizeChartData', () => {
     // statistic computed downstream is then computed on fewer columns than the
     // user uploaded, with no warning anywhere.
     expect(
-      sanitizeChartData([{ '<b>x</b>': 1, x: 2 } as Record<string, unknown>])
+      sanitizeChartData([{ '<b>x</b>': 1, x: 2 }])
     ).toEqual([{ x: 2 }]);
   });
 
